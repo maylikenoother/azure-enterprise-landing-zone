@@ -1,0 +1,30 @@
+{
+  "mode": "All",
+  "displayName": "Require an accountable owner on resource groups",
+  "policyType": "Custom",
+  "policyRule": {
+    "if": {
+      "allOf": [
+        {
+          "field": "type",
+          "equals": "Microsoft.Resources/subscriptions/resourceGroups"
+        },
+        {
+          "anyOf": [
+            {
+              "field": "tags[owner]",
+              "exists": "false"
+            },
+            {
+              "field": "tags[owner]",
+              "equals": ""
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "effect": "audit"
+    }
+  }
+}
